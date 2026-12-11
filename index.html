@@ -15,7 +15,7 @@
     --chip:#ffffff; --shadow:0 4px 18px rgba(63,106,158,.09);
     --today-ring:#4a7fb8;
     --dday-bg:linear-gradient(135deg,#6d9fd2 0%,#4477ab 100%);
-    --cell-ink:#2a4a6b; --cell-sub:#7188a1;
+    --cell-ink:#2a4a6b; --cell-sub:#556e88;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -23,7 +23,7 @@
       --accent:#8ab6e2; --accent-dark:#b3d0ee; --accent-soft:#243a52; --on-accent:#12283f;
       --chip:#1a2a3d; --shadow:0 4px 18px rgba(0,0,0,.35); --today-ring:#8ab6e2;
       --dday-bg:linear-gradient(135deg,#4f83b8 0%,#335f8c 100%);
-      --cell-ink:#2a4a6b; --cell-sub:#7188a1;
+      --cell-ink:#2a4a6b; --cell-sub:#556e88;
     }
   }
   *{box-sizing:border-box}
@@ -38,7 +38,7 @@
   .wrap{max-width:720px;margin:0 auto;padding:14px 14px 34px}
 
   .topbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:36px}
-  .by{font-size:12px;color:var(--sub);letter-spacing:.02em}
+  .by{font-size:13px;color:var(--sub);letter-spacing:.02em}
   .share-btn{
     min-height:36px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;
     background:var(--card);color:var(--accent-dark);font-size:13px;font-weight:700;
@@ -54,7 +54,7 @@
   .dday .label{font-size:14px;font-weight:700;opacity:.85}
   .dday .big{margin:4px 0 2px;font-size:52px;line-height:1.08;font-weight:900;letter-spacing:-.02em}
   .dday .sub{font-size:14px;opacity:.9}
-  .dday .today-line{margin-top:12px;font-size:13px;opacity:.75}
+  .dday .today-line{margin-top:12px;font-size:14px;opacity:.85}
 
   /* Tabs */
   .tabs{
@@ -71,7 +71,7 @@
   .panel.active{display:block}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
   .card h2{margin:0;font-size:18px;letter-spacing:-.01em}
-  .card .hint{margin:4px 0 0;font-size:13px;color:var(--sub)}
+  .card .hint{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--sub)}
 
   /* Timetable */
   .tt-scroll{margin-top:14px}
@@ -80,23 +80,23 @@
   table.tt thead th{font-size:14px;font-weight:800;color:var(--sub);padding:6px 0 4px;border-radius:10px}
   table.tt thead th .today-badge{
     display:block;margin:2px auto 0;width:fit-content;padding:1px 7px;border-radius:999px;
-    background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:800;line-height:1.5;
+    background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;line-height:1.5;
   }
   table.tt th.period{width:30px;font-size:14px;font-weight:800;color:var(--sub)}
   table.tt td.cell{
     border-radius:12px;padding:8px 2px 7px;color:var(--cell-ink);min-height:52px;
   }
   table.tt td.cell .subj{display:block;font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
-  table.tt td.cell .teacher{display:block;margin-top:1px;font-size:11px;line-height:1.3;color:var(--cell-sub)}
+  table.tt td.cell .teacher{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--cell-sub)}
   table.tt td.cell.today{box-shadow:inset 0 0 0 2.5px var(--today-ring)}
   table.tt thead th.today{color:var(--accent-dark)}
-  .s-기하{background:#dbe9f7}.s-생물{background:#e3eef9}.s-반음{background:#d2e3f4}.s-역학{background:#cfe2f3}
-  .s-영어{background:#e8f1fa}.s-미적{background:#ddeaf6}.s-인공{background:#d6e6f5}.s-한국사{background:#ecf3fb}
-  .s-독작{background:#d9e8f6}.s-진로{background:#e5eff8}.s-창체{background:#f0f5fb}.s-공강{background:#f4f8fc}
-  .s-스포츠{background:#c9def2}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--sub)}
+  .s-기하{background:#f7cfda}.s-생물{background:#cdecc4}.s-반음{background:#f7e9a8}.s-역학{background:#bcdcf7}
+  .s-영어{background:#d9d2f5}.s-미적{background:#fbd9b8}.s-인공{background:#b8e6dd}.s-한국사{background:#ead9b8}
+  .s-독작{background:#f6c9c0}.s-진로{background:#eccdf0}.s-창체{background:#d5e0ec}.s-공강{background:#eceff2}
+  .s-스포츠{background:#a8dfc9}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--sub)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
-  .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(36,58,82,.18)}
 
   /* Meals */
   .date-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
@@ -104,7 +104,7 @@
     min-height:44px;border:1px solid var(--line);border-radius:13px;background:var(--chip);
     font-size:14px;font-weight:700;color:var(--ink);padding:6px 2px;line-height:1.3;
   }
-  .date-chip small{display:block;font-size:11px;font-weight:600;color:var(--sub)}
+  .date-chip small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
   .date-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .date-chip[aria-pressed="true"] small{color:var(--on-accent);opacity:.8}
   .meal-grid{display:grid;gap:12px;margin-top:14px}
@@ -112,8 +112,8 @@
   .meal h3{margin:0 0 10px;font-size:16px;color:var(--accent-dark);padding-bottom:9px;border-bottom:1px solid var(--line)}
   .meal ul{list-style:none;margin:0;padding:0}
   .meal li{padding:4.5px 0;font-size:15.5px;line-height:1.4}
-  .meal .alg{font-size:11.5px;color:var(--sub);opacity:.75;margin-left:5px;white-space:nowrap}
-  .allergy{margin-top:14px;font-size:11.5px;line-height:1.65;color:var(--sub)}
+  .meal .alg{font-size:13px;color:var(--sub);margin-left:5px;white-space:nowrap}
+  .allergy{margin-top:14px;font-size:13px;line-height:1.7;color:var(--sub)}
   .allergy b{color:var(--ink)}
 
   /* Todo */
@@ -171,7 +171,7 @@
   /* 좁은 폰 */
   @media (max-width:380px){
     table.tt td.cell .subj{font-size:14px}
-    table.tt td.cell .teacher{font-size:10.5px}
+    table.tt td.cell .teacher{font-size:11.5px}
     .dday .big{font-size:44px}
   }
 
@@ -182,27 +182,27 @@
     .dday .label{font-size:16px}
     .dday .big{font-size:68px}
     .dday .sub{font-size:16px}
-    .dday .today-line{font-size:14px}
+    .dday .today-line{font-size:15px}
     .tabs{margin:20px 0 18px}
     .tab{min-height:52px;font-size:18px}
     .card{padding:24px;border-radius:24px}
     .card h2{font-size:21px}
-    .card .hint{font-size:14px}
+    .card .hint{font-size:15px}
     table.tt{border-spacing:6px}
     table.tt thead th{font-size:17px;padding:8px 0 6px}
     table.tt th.period{width:46px;font-size:17px}
     table.tt td.cell{padding:16px 6px 14px;border-radius:16px}
     table.tt td.cell .subj{font-size:19px}
-    table.tt td.cell .teacher{font-size:13.5px;margin-top:3px}
-    .legend{font-size:13px;gap:8px 16px;margin-top:16px}
+    table.tt td.cell .teacher{font-size:14.5px;margin-top:3px}
+    .legend{font-size:14.5px;gap:10px 18px;margin-top:18px}
     .date-chips{grid-template-columns:repeat(8,1fr);gap:9px}
     .date-chip{min-height:52px;font-size:16px}
-    .date-chip small{font-size:12px}
+    .date-chip small{font-size:13px}
     .meal-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
     .meal{padding:22px 24px;border-radius:24px}
     .meal h3{font-size:18px}
     .meal li{font-size:16.5px;padding:5.5px 0}
-    .allergy{font-size:12.5px}
+    .allergy{font-size:13.5px}
     .todo-form input,.add-btn{min-height:54px;font-size:17px}
     .todo-item label{font-size:17px;min-height:50px}
   }
@@ -213,7 +213,7 @@
     .dday .big{font-size:76px}
     table.tt td.cell{padding:20px 8px 18px}
     table.tt td.cell .subj{font-size:21px}
-    table.tt td.cell .teacher{font-size:14.5px}
+    table.tt td.cell .teacher{font-size:15.5px}
     .todo-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
   }
 
@@ -228,7 +228,7 @@
   </div>
 
   <section class="dday" aria-label="겨울방학 디데이">
-    <div class="label">겨울방학까지</div>
+    <div class="label" id="ddayLabel">겨울방학까지</div>
     <div class="big" id="ddayBig">D-…</div>
     <div class="sub">2026년 12월 24일(목) 겨울방학 시작</div>
     <div class="today-line" id="todayLine"></div>
@@ -258,6 +258,10 @@
         <span><i class="s-인공"></i>인공</span>
         <span><i class="s-한국사"></i>한국사</span>
         <span><i class="s-독작"></i>독작</span>
+        <span><i class="s-진로"></i>진로</span>
+        <span><i class="s-창체"></i>창체</span>
+        <span><i class="s-공강"></i>공강</span>
+        <span><i class="s-스포츠"></i>스포츠</span>
       </div>
     </div>
   </section>
@@ -266,7 +270,7 @@
   <section class="panel" id="panel-meal" role="tabpanel" aria-labelledby="tab-meal">
     <div class="card">
       <h2>급식</h2>
-      <p class="hint">날짜를 눌러 그날 메뉴를 봐요.</p>
+      <p class="hint">12월 14일(월)부터 12월 23일(수)까지 메뉴예요. 날짜를 눌러 그날 메뉴를 봐요.</p>
       <div class="date-chips" id="dateChips"></div>
     </div>
     <div class="meal-grid" id="mealGrid"></div>
@@ -315,9 +319,10 @@
   var vacation = new Date(2026, 11, 24); // 2026-12-24
   var diff = Math.round((vacation - today) / 86400000);
   var big = document.getElementById("ddayBig");
-  if (diff > 0) big.textContent = "방학까지 D-" + diff;
-  else if (diff === 0) big.textContent = "오늘 방학 시작!";
-  else big.textContent = "방학 " + (-diff + 1) + "일째";
+  var ddayLabel = document.getElementById("ddayLabel");
+  if (diff > 0){ ddayLabel.textContent = "겨울방학까지"; big.textContent = "D-" + diff; }
+  else if (diff === 0){ ddayLabel.textContent = "겨울방학"; big.textContent = "오늘 시작!"; }
+  else { ddayLabel.textContent = "겨울방학"; big.textContent = (-diff + 1) + "일째"; }
   document.getElementById("todayLine").textContent = "오늘은 " + fmtDate(today);
 
   /* ---------- Tabs ---------- */
