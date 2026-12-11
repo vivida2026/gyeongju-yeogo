@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-yeogo/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://vivida2026.github.io/gyeongju-yeogo/icon-180.png">
+<link rel="manifest" href="https://vivida2026.github.io/gyeongju-yeogo/manifest.json">
+<title>경주여고 시간표·급식</title>
+<style>
+  :root{
+    --bg:#eef4fb; --card:#ffffff; --ink:#17233b; --sub:#63718c; --line:#dbe6f4;
+    --blue:#0b7fe0; --blue-dark:#075fa8; --blue-soft:#e3f0fd;
+    --chip:#ffffff; --shadow:0 6px 22px rgba(23,64,120,.09);
+    --today-ring:#0b7fe0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1522; --card:#17233a; --ink:#eef4ff; --sub:#a7b6cf; --line:#2a3c5c;
+      --blue:#3ea6f2; --blue-dark:#7cc4f8; --blue-soft:#1d3557;
+      --chip:#17233a; --shadow:0 6px 22px rgba(0,0,0,.35); --today-ring:#3ea6f2;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:780px;margin:0 auto;padding:14px 14px 34px}
+
+  .topbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:36px}
+  .by{font-size:12px;color:var(--sub);letter-spacing:.02em}
+  .share-btn{
+    min-height:36px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--blue-dark);font-size:13px;font-weight:700;
+  }
+  .share-btn:active{transform:scale(.97)}
+
+  /* D-day */
+  .dday{
+    margin-top:8px;border-radius:22px;padding:22px 20px 20px;color:#fff;
+    background:linear-gradient(135deg,#0b7fe0 0%,#075fa8 62%,#0a4a86 100%);
+    box-shadow:0 12px 28px rgba(7,95,168,.28);position:relative;overflow:hidden;
+  }
+  .dday::after{
+    content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;
+    background:rgba(255,255,255,.13);
+  }
+  .dday::before{
+    content:"";position:absolute;right:44px;bottom:-72px;width:130px;height:130px;border-radius:50%;
+    background:rgba(255,255,255,.09);
+  }
+  .dday .label{position:relative;z-index:1;font-size:14px;font-weight:700;opacity:.92}
+  .dday .big{position:relative;z-index:1;margin:4px 0 2px;font-size:52px;line-height:1.08;font-weight:900;letter-spacing:-.02em}
+  .dday .sub{position:relative;z-index:1;font-size:14px;opacity:.92}
+  .dday .today-line{position:relative;z-index:1;margin-top:12px;font-size:13px;opacity:.85}
+
+  /* Tabs */
+  .tabs{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:16px 0 14px;padding:4px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    position:sticky;top:8px;z-index:5;
+  }
+  .tab{
+    min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--sub);
+    font-size:16px;font-weight:800;
+  }
+  .tab[aria-selected="true"]{background:var(--blue);color:#fff}
+  .panel{display:none}
+  .panel.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+  .card h2{margin:0;font-size:18px;letter-spacing:-.01em}
+  .card .hint{margin:4px 0 0;font-size:13px;color:var(--sub)}
+
+  /* Timetable */
+  .tt-scroll{margin-top:14px}
+  table.tt{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+  table.tt th,table.tt td{text-align:center;vertical-align:middle}
+  table.tt thead th{font-size:14px;font-weight:800;color:var(--sub);padding:6px 0 4px;border-radius:10px}
+  table.tt thead th .today-badge{
+    display:block;margin:2px auto 0;width:fit-content;padding:1px 7px;border-radius:999px;
+    background:var(--blue);color:#fff;font-size:10px;font-weight:800;line-height:1.5;
+  }
+  table.tt th.period{width:30px;font-size:14px;font-weight:800;color:var(--sub)}
+  table.tt td.cell{
+    border-radius:12px;padding:8px 2px 7px;color:#22304d;min-height:52px;
+  }
+  table.tt td.cell .subj{display:block;font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+  table.tt td.cell .teacher{display:block;margin-top:1px;font-size:11px;line-height:1.3;color:#5b6b88}
+  table.tt td.cell.today{box-shadow:inset 0 0 0 2.5px var(--today-ring)}
+  table.tt thead th.today{color:var(--blue-dark)}
+  .s-기하{background:#ffdfe7}.s-생물{background:#d9f0dc}.s-반음{background:#ffefba}.s-역학{background:#d6eaff}
+  .s-영어{background:#e6defc}.s-미적{background:#ffe6cf}.s-인공{background:#d3f0ee}.s-한국사{background:#f2e3cd}
+  .s-독작{background:#e3e9f2}.s-진로{background:#f6e3ef}.s-창체{background:#e8f3d8}.s-공강{background:#eceff4}
+  .s-스포츠{background:#ffe0d6}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+  /* Meals */
+  .date-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+  .date-chip{
+    min-height:44px;border:1px solid var(--line);border-radius:13px;background:var(--chip);
+    font-size:14px;font-weight:700;color:var(--ink);padding:6px 2px;line-height:1.3;
+  }
+  .date-chip small{display:block;font-size:11px;font-weight:600;color:var(--sub)}
+  .date-chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .date-chip[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+  .meal-grid{display:grid;gap:12px;margin-top:14px}
+  @media (min-width:640px){.meal-grid{grid-template-columns:1fr 1fr}.meal-grid .meal:only-child{grid-column:1/-1}}
+  .meal{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px}
+  .meal h3{margin:0 0 10px;font-size:16px;color:var(--blue-dark);padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .meal ul{list-style:none;margin:0;padding:0}
+  .meal li{padding:4.5px 0;font-size:15.5px;line-height:1.4}
+  .meal .alg{font-size:11.5px;color:var(--sub);opacity:.75;margin-left:5px;white-space:nowrap}
+  .allergy{margin-top:14px;font-size:11.5px;line-height:1.65;color:var(--sub)}
+  .allergy b{color:var(--ink)}
+
+  /* Todo */
+  .todo-form{display:flex;gap:8px;margin-top:14px}
+  .todo-form input{
+    flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--bg);font-size:16px;outline:none;
+  }
+  .todo-form input:focus{border-color:var(--blue)}
+  .add-btn{
+    min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--blue);color:#fff;
+    font-size:16px;font-weight:800;flex:none;
+  }
+  .add-btn:active{transform:scale(.97)}
+  .todo-meta{display:flex;align-items:center;justify-content:space-between;margin-top:16px;min-height:36px}
+  .todo-count{font-size:13px;color:var(--sub);font-weight:700}
+  .clear-btn{
+    min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;
+    font-size:13px;font-weight:700;color:var(--sub);
+  }
+  .todo-list{list-style:none;margin:6px 0 0;padding:0}
+  .todo-item{
+    display:flex;align-items:center;gap:6px;padding:6px 4px 6px 8px;border-bottom:1px solid var(--line);
+  }
+  .todo-item:last-child{border-bottom:0}
+  .todo-item label{
+    flex:1;min-width:0;display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer;
+    font-size:16px;line-height:1.4;word-break:break-word;
+  }
+  .todo-item input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:50%;
+    border:2px solid var(--line);background:var(--card);display:grid;place-content:center;cursor:pointer;
+  }
+  .todo-item input[type="checkbox"]:checked{background:var(--blue);border-color:var(--blue)}
+  .todo-item input[type="checkbox"]:checked::after{
+    content:"";width:12px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;
+    transform:rotate(-45deg) translate(1px,-1px);
+  }
+  .todo-item.done .todo-text{color:var(--sub);text-decoration:line-through}
+  .del-btn{
+    flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;
+    color:var(--sub);font-size:20px;line-height:1;
+  }
+  .del-btn:active{background:var(--blue-soft);color:#d6455b}
+  .empty{padding:26px 10px 18px;text-align:center;color:var(--sub);font-size:15px;line-height:1.6}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:#17233b;color:#fff;font-size:14px;font-weight:700;
+    padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:20;
+    box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="by">by 정원</span>
+    <button class="share-btn" id="shareBtn" type="button">공유하기</button>
+  </div>
+
+  <section class="dday" aria-label="겨울방학 디데이">
+    <div class="label">겨울방학까지</div>
+    <div class="big" id="ddayBig">D-…</div>
+    <div class="sub">2026년 12월 24일(목) 겨울방학 시작</div>
+    <div class="today-line" id="todayLine"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab" role="tab" id="tab-tt" aria-selected="true" aria-controls="panel-tt" type="button">시간표</button>
+    <button class="tab" role="tab" id="tab-meal" aria-selected="false" aria-controls="panel-meal" type="button">급식</button>
+    <button class="tab" role="tab" id="tab-todo" aria-selected="false" aria-controls="panel-todo" type="button">할 일</button>
+  </nav>
+
+  <!-- 시간표 -->
+  <section class="panel active" id="panel-tt" role="tabpanel" aria-labelledby="tab-tt">
+    <div class="card">
+      <h2>시간표</h2>
+      <p class="hint" id="ttHint"></p>
+      <div class="tt-scroll">
+        <table class="tt" id="ttTable" aria-label="월요일부터 금요일까지 1교시에서 7교시 시간표"></table>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="s-기하"></i>기하</span>
+        <span><i class="s-생물"></i>생물</span>
+        <span><i class="s-반음"></i>반음</span>
+        <span><i class="s-역학"></i>역학</span>
+        <span><i class="s-영어"></i>영어</span>
+        <span><i class="s-미적"></i>미적</span>
+        <span><i class="s-인공"></i>인공</span>
+        <span><i class="s-한국사"></i>한국사</span>
+        <span><i class="s-독작"></i>독작</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 급식 -->
+  <section class="panel" id="panel-meal" role="tabpanel" aria-labelledby="tab-meal">
+    <div class="card">
+      <h2>급식</h2>
+      <p class="hint">날짜를 눌러 그날 메뉴를 봐요.</p>
+      <div class="date-chips" id="dateChips"></div>
+    </div>
+    <div class="meal-grid" id="mealGrid"></div>
+    <p class="allergy"><b>※ 식품 알레르기 식별 번호 안내</b><br>
+      1.난류 2.우유 3.메밀 4.땅콩 5.대두 6.밀 7.고등어 8.게 9.새우 10.돼지고기 11.복숭아 12.토마토 13.아황산류 14.호두 15.닭고기 16.쇠고기 17.오징어 18.조개류(굴,전복,홍합 포함) 19.잣</p>
+  </section>
+
+  <!-- 할 일 -->
+  <section class="panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo">
+    <div class="card">
+      <h2>내 할 일</h2>
+      <p class="hint">적어두고, 끝나면 체크하고, 필요 없으면 지워요.</p>
+      <form class="todo-form" id="todoForm">
+        <input id="todoInput" type="text" placeholder="할 일을 적어줘" autocomplete="off" maxlength="120" aria-label="할 일 입력">
+        <button class="add-btn" type="submit">추가</button>
+      </form>
+      <div class="todo-meta">
+        <span class="todo-count" id="todoCount"></span>
+        <button class="clear-btn" id="clearDoneBtn" type="button" hidden>완료한 것 지우기</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="empty" id="todoEmpty">아직 할 일이 없어요.<br>위에 적고 추가를 눌러줘.</div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var DAY_NAMES = ["일","월","화","수","목","금","토"];
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  function fmtDate(d){
+    return d.getFullYear() + "년 " + (d.getMonth()+1) + "월 " + d.getDate() + "일(" + DAY_NAMES[d.getDay()] + ")";
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ---------- D-day ---------- */
+  var vacation = new Date(2026, 11, 24); // 2026-12-24
+  var diff = Math.round((vacation - today) / 86400000);
+  var big = document.getElementById("ddayBig");
+  if (diff > 0) big.textContent = "방학까지 D-" + diff;
+  else if (diff === 0) big.textContent = "오늘 방학 시작!";
+  else big.textContent = "방학 " + (-diff + 1) + "일째";
+  document.getElementById("todayLine").textContent = "오늘은 " + fmtDate(today);
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("active", on);
+    });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ selectTab(t); }); });
+
+  /* ---------- 시간표 ---------- */
+  // [과목, 선생님] — 월~금, 1~7교시
+  var TIMETABLE = [
+    [["기하","임채령"],["영어","김지원"],["생물","정진아"],["미적","박민영"],["한국사","김기돈"],["진로","김현정"],["역학","천년수"]],
+    [["인공","윤영균"],["미적","박민영"],["기하","임채령"],["반음","이지희"],["영어","김지원"],["독작","채주희"],["생물","정진아"]],
+    [["영어","최은영"],["한국사","김기돈"],["독작","윤진경"],["역학","천년수"],["창체",""],["창체",""],["반음","이지희"]],
+    [["독작","김주환"],["미적","박민영"],["반음","박지연"],["인공","윤영균"],["공강",""],["공강",""],["한국사","정은주"]],
+    [["미적","박민영"],["생물","서강민"],["인공","윤영균"],["기하","임채령"],["스포츠","전윤경"],["역학","천년수"],["영어","최은영"]]
+  ];
+  var todayIdx = today.getDay() - 1; // 월=0 … 금=4, 주말은 범위 밖
+  var table = document.getElementById("ttTable");
+  var html = "<thead><tr><th class='period' aria-hidden='true'></th>";
+  ["월","화","수","목","금"].forEach(function(d, i){
+    html += "<th class='" + (i === todayIdx ? "today" : "") + "'>" + d +
+      (i === todayIdx ? "<span class='today-badge'>오늘</span>" : "") + "</th>";
+  });
+  html += "</tr></thead><tbody>";
+  for (var p = 0; p < 7; p++){
+    html += "<tr><th class='period'>" + (p+1) + "</th>";
+    for (var d = 0; d < 5; d++){
+      var cell = TIMETABLE[d][p];
+      html += "<td class='cell s-" + cell[0] + (d === todayIdx ? " today" : "") + "'>" +
+        "<span class='subj'>" + esc(cell[0]) + "</span>" +
+        (cell[1] ? "<span class='teacher'>" + esc(cell[1]) + "</span>" : "") +
+        "</td>";
+    }
+    html += "</tr>";
+  }
+  html += "</tbody>";
+  table.innerHTML = html;
+  document.getElementById("ttHint").textContent =
+    (todayIdx >= 0 && todayIdx <= 4)
+      ? "오늘(" + DAY_NAMES[today.getDay()] + "요일) 열을 파란 테두리로 표시했어요."
+      : "오늘은 주말이라 표시할 열이 없어요. 월요일부터 금요일까지예요.";
+
+  /* ---------- 급식 ---------- */
+  // 메뉴: [이름, 알레르기 번호]
+  var MEALS = [
+    { date:"2026-12-14", label:"12/14", dow:"월", meals:[
+      ["중식",[["흰찹쌀밥(중)",""],["쇠고기미역국(고)","5.6.16"],["비빔쟁반막국수(고)(완)","3.5.6.13"],["대파족발볶음","10"],["에그타르트(고)","1.2.5.6"],["배추김치(고)(자율)","9"],["요플레과일샐러드(고)","1.2.5.11"],["무쌈(고)",""]]],
+      ["석식",[["차수수밥(고)",""],["분모자로제떡볶이(경주여고)","1.2.5.6.12.13"],["콘샐러드(고)","1.5.6.13"],["부산식돼지후라이드(경주여고)","10"],["깍두기(고)(자율)","9"],["망고감귤젤리",""],["돼지등뼈감자탕(고)","5.6.10"]]]
+    ]},
+    { date:"2026-12-15", label:"12/15", dow:"화", meals:[
+      ["조식",[["제육볶음-상도","5.6.10.13"],["차조밥(중)",""],["아욱된장국-상도","5.6.9"],["시금치무침(고)","5.6"],["동그랑땡(중)","1.2.5.6.10.15.16"],["배추김치(고)(자율)","9"],["아몬드머핀","1.2.5.6"]]],
+      ["중식",[["강황쌀밥(고)",""],["콩나물국-상도","5.6.9"],["청경채겉절이자율(중)","13"],["닭야채볶음小(고)(완)","5.6.13.15"],["두부커틀렛(고)(완)","1.2.5.6"],["배추김치(고)(자율)","9"],["두부커틀렛소스(잠발라)(-)","1.2.5.6.10.12.13.16"],["친환경딸기(고)",""],["구이김-여고",""]]]
+    ]},
+    { date:"2026-12-16", label:"12/16", dow:"수", meals:[
+      ["조식",[["간장계란밥","1.5.6"],["다시마장국(경주여고)","5.6.7.13.18"],["스팸구이(케첩)","1.2.5.6.10.12.15.16"],["닭다리살꼬치구이","5.6.15"],["배추김치(고)(자율)","9"],["소프트치즈케이크(경주여고)","1.2.5.6"]]],
+      ["중식",[["오므라이스(고)","1.2.5.6.10.12.15.16"],["팽이버섯된장국(고)","5.6.9"],["시저샐러드 전체(고)","1.2.5.6.10.12.13"],["감자크로켓(고)","1.5.6.12"],["현미베이크치킨(고)","15"],["배추김치(고)(자율)","9"],["아이스크림","1.2.5"]]]
+    ]},
+    { date:"2026-12-17", label:"12/17", dow:"목", meals:[
+      ["조식",[["백미밥(자율)",""],["조랭이떡국-상도","1.5.6.16"],["매콤계란조림-상도","1.5.6.13"],["언양식불고기+파채(고)","1.2.5.6.10.12.13.15.16"],["배추김치(고)(자율)","9"],["플리또(청포도)",""],["양배추샐러드-상도","1.5.12.13"]]],
+      ["중식",[["찰보리밥(고)",""],["순대국(하양게)(고)(완)","2.5.6.9.10.13.16"],["연두부닭갈찜(고)","1.2.5.9"],["블랙페퍼수비드연어스테이크",""],["부추겉절이자율(고)","13"],["석박지(중)","9"],["카다이프쫀득찰떡","4.5.14.19"]]]
+    ]},
+    { date:"2026-12-18", label:"12/18", dow:"금", meals:[
+      ["조식",[["토핑유부초밥(고)","1.2.5.6.9.13.16.18"],["쫄우동","1.2.5.6.7.9.13.18"],["단무지-상도",""],["김말이튀김-상도","1.5.6.16"],["초코쿠키","1.2.5.6"],["콜피스(고)","11.12"]]],
+      ["중식",[["귀리밥(고)",""],["양배추쌈(자율)(고)","5.6"],["참나물겉절이자율(고)","5.6.13"],["잡채(고)","1.5.6.10.13"],["숯불직화바베큐(경주여고)","5.10.15.16"],["배추김치(고)(자율)","9"],["젤리블리(경주여고)",""],["사골부대찌개(고)","1.2.5.6.9.10.15.16.18"]]]
+    ]},
+    { date:"2026-12-21", label:"12/21", dow:"월", meals:[
+      ["조식",[["계란볶음밥","1.5.6.10.13.18"],["감자고추장찌개-상도","5.6.9"],["모듬장조림(고)","1.5.6.10.13"],["치킨텐더","1.5.6.15.18"],["배추김치(고)(자율)","9"],["복숭아음료(피치밸런스)","11"]]],
+      ["중식",[["차조잡곡밥-상도",""],["북어들깨무국-상도","5.6.9.13"],["도라지진미무침(자율)(고)","5.6.13.17"],["옹심이떡볶이(고)","1.5.6.13.17"],["치즈돈까스(경주여고)","1.2.5.6.10.12.13.18"],["배추김치(고)(자율)","9"],["카다이프새우볼","1.2.5.6.9"],["친환경딸기(고)",""]]]
+    ]},
+    { date:"2026-12-22", label:"12/22", dow:"화", meals:[
+      ["조식",[["스팸마요덮밥-상도","1.2.5.6.10.13.15.16"],["김치콩나물국-상도","5.9"],["샤오롱바오(고)","1.5.6.10.16.18"],["단무지무침-상도","13"],["팝콘치킨-상도","1.5.6.12.13.15"],["배추김치(고)(자율)","9"],["요거톡","2"]]],
+      ["중식",[["찰흑미밥(고)",""],["얼큰샤브국(경주여고)","16"],["연근조림-상도","5.6.13"],["비빔야채만두(고)","1.5.6.10.13.16.18"],["한돈갈비구이(경주여고)","10"],["배추김치(고)(자율)","9"],["귤(고)",""]]]
+    ]},
+    { date:"2026-12-23", label:"12/23", dow:"수", meals:[
+      ["조식",[["백미밥(자율)",""],["아욱된장국-상도","5.6.9"],["연두부/양념장(중)","5.6.13"],["떡갈비야채볶음(고)","1.2.5.6.10.12.13.15.16"],["닭윙구이-상도","1.2.5.6.15"],["배추김치(고)(자율)","9"],["골드키위(고)",""]]],
+      ["중식",[["추가밥",""],["투움바파스타(고)","1.2.5.6.9.10.13.16"],["토스트구이(고)","2.5.6"],["사과소스바베큐폭립(고)","10"],["모듬피클(고)",""],["딸기쥬스","13"],["크리스마스초코케이크","1.2.5.6"],["구슬치즈샐러드(고)","2.12.13"]]]
+    ]}
+  ];
+
+  var chipsEl = document.getElementById("dateChips");
+  var gridEl = document.getElementById("mealGrid");
+
+  function todayKey(){
+    var m = today.getMonth()+1, d = today.getDate();
+    return today.getFullYear() + "-" + (m<10?"0":"") + m + "-" + (d<10?"0":"") + d;
+  }
+  var selectedMeal = 0;
+  (function(){
+    var key = todayKey(), i;
+    for (i = 0; i < MEALS.length; i++){
+      if (MEALS[i].date >= key){ selectedMeal = i; return; }
+    }
+    selectedMeal = MEALS.length - 1;
+  })();
+
+  function renderMeals(){
+    chipsEl.innerHTML = MEALS.map(function(m, i){
+      return "<button type='button' class='date-chip' data-i='" + i + "' aria-pressed='" + (i===selectedMeal) + "'>" +
+        m.label + "<small>" + m.dow + "요일</small></button>";
+    }).join("");
+    Array.prototype.forEach.call(chipsEl.querySelectorAll(".date-chip"), function(btn){
+      btn.addEventListener("click", function(){
+        selectedMeal = parseInt(btn.getAttribute("data-i"), 10);
+        renderMeals();
+      });
+    });
+    var day = MEALS[selectedMeal];
+    gridEl.innerHTML = day.meals.map(function(meal){
+      var items = meal[1].map(function(item){
+        return "<li>" + esc(item[0]) +
+          (item[1] ? "<span class='alg'>" + esc(item[1]) + "</span>" : "") + "</li>";
+      }).join("");
+      return "<article class='meal'><h3>" + day.label + "(" + day.dow + ") " + meal[0] +
+        "</h3><ul>" + items + "</ul></article>";
+    }).join("");
+  }
+  renderMeals();
+
+  /* ---------- 할 일 ---------- */
+  var STORAGE_KEY = "gyeongjuyeogo-todos-v1";
+  var todos = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) todos = saved.filter(function(t){ return t && typeof t.text === "string"; });
+  } catch(e){ todos = []; }
+
+  var listEl = document.getElementById("todoList");
+  var emptyEl = document.getElementById("todoEmpty");
+  var countEl = document.getElementById("todoCount");
+  var clearBtn = document.getElementById("clearDoneBtn");
+  var inputEl = document.getElementById("todoInput");
+
+  function saveTodos(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todos)); } catch(e){}
+  }
+  function renderTodos(){
+    listEl.innerHTML = todos.map(function(t, i){
+      return "<li class='todo-item" + (t.done ? " done" : "") + "'>" +
+        "<label><input type='checkbox' data-i='" + i + "'" + (t.done ? " checked" : "") +
+        " aria-label='" + esc(t.text) + " 완료 체크'><span class='todo-text'>" + esc(t.text) + "</span></label>" +
+        "<button type='button' class='del-btn' data-del='" + i + "' aria-label='" + esc(t.text) + " 지우기'>×</button></li>";
+    }).join("");
+    var left = todos.filter(function(t){ return !t.done; }).length;
+    var doneCount = todos.length - left;
+    countEl.textContent = todos.length ? ("남은 할 일 " + left + "개 · 완료 " + doneCount + "개") : "";
+    clearBtn.hidden = doneCount === 0;
+    emptyEl.style.display = todos.length ? "none" : "block";
+
+    Array.prototype.forEach.call(listEl.querySelectorAll("input[type=checkbox]"), function(box){
+      box.addEventListener("change", function(){
+        var i = parseInt(box.getAttribute("data-i"), 10);
+        todos[i].done = box.checked;
+        saveTodos(); renderTodos();
+      });
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll("[data-del]"), function(btn){
+      btn.addEventListener("click", function(){
+        todos.splice(parseInt(btn.getAttribute("data-del"), 10), 1);
+        saveTodos(); renderTodos();
+        showToast("지웠어요");
+      });
+    });
+  }
+  document.getElementById("todoForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = inputEl.value.trim();
+    if (!text){ inputEl.focus(); return; }
+    todos.unshift({ text: text, done: false });
+    inputEl.value = "";
+    saveTodos(); renderTodos();
+    inputEl.focus();
+  });
+  clearBtn.addEventListener("click", function(){
+    todos = todos.filter(function(t){ return !t.done; });
+    saveTodos(); renderTodos();
+    showToast("완료한 할 일을 지웠어요");
+  });
+  renderTodos();
+
+  /* ---------- 공유 / 토스트 ---------- */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var shareData = { title: "경주여고 시간표·급식", text: "경주여고 시간표·급식 앱이에요. 시간표, 급식, 할 일, 방학 디데이를 볼 수 있어요.", url: "https://vivida2026.github.io/gyeongju-yeogo/" };
+    if (navigator.share){
+      navigator.share(shareData).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareData.title + " — " + shareData.text + " https://vivida2026.github.io/gyeongju-yeogo/").then(function(){
+        showToast("복사했어요");
+      }, function(){ showToast("공유를 지원하지 않는 브라우저예요"); });
+    } else {
+      showToast("공유를 지원하지 않는 브라우저예요");
+    }
+  });
+})();
+</script>
+</body>
+</html>
