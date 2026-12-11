@@ -90,10 +90,8 @@
   table.tt td.cell .teacher{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--cell-sub)}
   table.tt td.cell.today{box-shadow:inset 0 0 0 2.5px var(--today-ring)}
   table.tt thead th.today{color:var(--accent-dark)}
-  .s-기하{background:#f7cfda}.s-생물{background:#cdecc4}.s-반음{background:#f7e9a8}.s-역학{background:#bcdcf7}
-  .s-영어{background:#d9d2f5}.s-미적{background:#fbd9b8}.s-인공{background:#b8e6dd}.s-한국사{background:#ead9b8}
-  .s-독작{background:#f6c9c0}.s-진로{background:#eccdf0}.s-창체{background:#d5e0ec}.s-공강{background:#eceff2}
-  .s-스포츠{background:#a8dfc9}
+  .s-기하{background:#f7cfda}.s-생물{background:#cdecc4}.s-반응{background:#f7e9a8}.s-역학{background:#bcdcf7}
+  .s-영어,.s-미적,.s-인공,.s-한국사,.s-독작,.s-진로,.s-창체,.s-공강,.s-스포츠{background:#eceff2}
   .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--sub)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(36,58,82,.18)}
@@ -251,7 +249,7 @@
       <div class="legend" aria-hidden="true">
         <span><i class="s-기하"></i>기하</span>
         <span><i class="s-생물"></i>생물</span>
-        <span><i class="s-반음"></i>반음</span>
+        <span><i class="s-반응"></i>반응</span>
         <span><i class="s-역학"></i>역학</span>
         <span><i class="s-영어"></i>영어</span>
         <span><i class="s-미적"></i>미적</span>
@@ -340,9 +338,9 @@
   // [과목, 선생님] — 월~금, 1~7교시
   var TIMETABLE = [
     [["기하","임채령"],["영어","김지원"],["생물","정진아"],["미적","박민영"],["한국사","김기돈"],["진로","김현정"],["역학","천년수"]],
-    [["인공","윤영균"],["미적","박민영"],["기하","임채령"],["반음","이지희"],["영어","김지원"],["독작","채주희"],["생물","정진아"]],
-    [["영어","최은영"],["한국사","김기돈"],["독작","윤진경"],["역학","천년수"],["창체",""],["창체",""],["반음","이지희"]],
-    [["독작","김주환"],["미적","박민영"],["반음","박지연"],["인공","윤영균"],["공강",""],["공강",""],["한국사","정은주"]],
+    [["인공","윤영균"],["미적","박민영"],["기하","임채령"],["반응","이지희"],["영어","김지원"],["독작","채주희"],["생물","정진아"]],
+    [["영어","최은영"],["한국사","김기돈"],["독작","윤진경"],["역학","천년수"],["창체",""],["창체",""],["반응","이지희"]],
+    [["독작","김주환"],["미적","박민영"],["반응","박지연"],["인공","윤영균"],["공강",""],["공강",""],["한국사","정은주"]],
     [["미적","박민영"],["생물","서강민"],["인공","윤영균"],["기하","임채령"],["스포츠","전윤경"],["역학","천년수"],["영어","최은영"]]
   ];
   var todayIdx = today.getDay() - 1; // 월=0 … 금=4, 주말은 범위 밖
