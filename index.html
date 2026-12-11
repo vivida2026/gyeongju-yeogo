@@ -10,20 +10,20 @@
 <title>경주여고 시간표·급식</title>
 <style>
   :root{
-    --bg:#e9f6f0; --card:#ffffff; --ink:#143c32; --sub:#5d7f75; --line:#cfe8dd;
-    --accent:#0c7a64; --accent-dark:#095c4c; --accent-soft:#dff2ea; --on-accent:#ffffff;
-    --chip:#ffffff; --shadow:0 4px 18px rgba(9,92,76,.08);
-    --today-ring:#0c7a64;
-    --dday-bg:linear-gradient(135deg,#0e8a70 0%,#095c4c 100%);
-    --cell-ink:#14503f; --cell-sub:#68887d;
+    --bg:#eaf2fb; --card:#ffffff; --ink:#243a52; --sub:#647b93; --line:#d3e2f2;
+    --accent:#4a7fb8; --accent-dark:#335f8c; --accent-soft:#e0ecf8; --on-accent:#ffffff;
+    --chip:#ffffff; --shadow:0 4px 18px rgba(63,106,158,.09);
+    --today-ring:#4a7fb8;
+    --dday-bg:linear-gradient(135deg,#6d9fd2 0%,#4477ab 100%);
+    --cell-ink:#2a4a6b; --cell-sub:#7188a1;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0d1f1a; --card:#162b25; --ink:#eaf7f1; --sub:#9dbcb2; --line:#2a463d;
-      --accent:#3ec9a7; --accent-dark:#7fe3c6; --accent-soft:#1d3a32; --on-accent:#06382c;
-      --chip:#162b25; --shadow:0 4px 18px rgba(0,0,0,.35); --today-ring:#3ec9a7;
-      --dday-bg:linear-gradient(135deg,#0e8a70 0%,#075243 100%);
-      --cell-ink:#14503f; --cell-sub:#68887d;
+      --bg:#101c2a; --card:#1a2a3d; --ink:#eaf2fb; --sub:#a3b8cf; --line:#2c425c;
+      --accent:#8ab6e2; --accent-dark:#b3d0ee; --accent-soft:#243a52; --on-accent:#12283f;
+      --chip:#1a2a3d; --shadow:0 4px 18px rgba(0,0,0,.35); --today-ring:#8ab6e2;
+      --dday-bg:linear-gradient(135deg,#4f83b8 0%,#335f8c 100%);
+      --cell-ink:#2a4a6b; --cell-sub:#7188a1;
     }
   }
   *{box-sizing:border-box}
@@ -49,7 +49,7 @@
   .dday{
     margin-top:8px;border-radius:22px;padding:22px 20px 20px;color:#fff;
     background:var(--dday-bg);
-    box-shadow:0 10px 24px rgba(9,92,76,.22);
+    box-shadow:0 10px 24px rgba(71,119,171,.25);
   }
   .dday .label{font-size:14px;font-weight:700;opacity:.85}
   .dday .big{margin:4px 0 2px;font-size:52px;line-height:1.08;font-weight:900;letter-spacing:-.02em}
@@ -90,10 +90,10 @@
   table.tt td.cell .teacher{display:block;margin-top:1px;font-size:11px;line-height:1.3;color:var(--cell-sub)}
   table.tt td.cell.today{box-shadow:inset 0 0 0 2.5px var(--today-ring)}
   table.tt thead th.today{color:var(--accent-dark)}
-  .s-기하{background:#d9f0e6}.s-생물{background:#e2f5ec}.s-반음{background:#cfeedd}.s-역학{background:#d4eee8}
-  .s-영어{background:#e6f4ef}.s-미적{background:#dcf2e9}.s-인공{background:#d0ece0}.s-한국사{background:#e9f6f0}
-  .s-독작{background:#d7efe4}.s-진로{background:#e4f3ed}.s-창체{background:#eef7f3}.s-공강{background:#f2f8f5}
-  .s-스포츠{background:#c9eadb}
+  .s-기하{background:#dbe9f7}.s-생물{background:#e3eef9}.s-반음{background:#d2e3f4}.s-역학{background:#cfe2f3}
+  .s-영어{background:#e8f1fa}.s-미적{background:#ddeaf6}.s-인공{background:#d6e6f5}.s-한국사{background:#ecf3fb}
+  .s-독작{background:#d9e8f6}.s-진로{background:#e5eff8}.s-창체{background:#f0f5fb}.s-공강{background:#f4f8fc}
+  .s-스포츠{background:#c9def2}
   .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--sub)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
@@ -162,7 +162,7 @@
 
   .toast{
     position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);background:#0a4a3d;color:#fff;font-size:14px;font-weight:700;
+    transform:translate(-50%,16px);background:#2c4f75;color:#fff;font-size:14px;font-weight:700;
     padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:20;
     box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap;
   }
