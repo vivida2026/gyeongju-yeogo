@@ -1,0 +1,25 @@
+{
+  "name": "경주여고 시간표·급식",
+  "short_name": "경주여고",
+  "description": "경주여자고등학교 시간표·급식·할 일·방학 디데이",
+  "lang": "ko",
+  "start_url": "https://vivida2026.github.io/gyeongju-yeogo/",
+  "scope": "https://vivida2026.github.io/gyeongju-yeogo/",
+  "display": "standalone",
+  "theme_color": "#0b7fe0",
+  "background_color": "#f4f8fd",
+  "icons": [
+    {
+      "src": "https://vivida2026.github.io/gyeongju-yeogo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://vivida2026.github.io/gyeongju-yeogo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
