@@ -6,8 +6,8 @@
   "start_url": "https://vivida2026.github.io/gyeongju-yeogo/",
   "scope": "https://vivida2026.github.io/gyeongju-yeogo/",
   "display": "standalone",
-  "theme_color": "#3f3f46",
-  "background_color": "#f4f8fd",
+  "theme_color": "#0e8a70",
+  "background_color": "#e9f6f0",
   "icons": [
     {
       "src": "https://vivida2026.github.io/gyeongju-yeogo/icon-192.png",
